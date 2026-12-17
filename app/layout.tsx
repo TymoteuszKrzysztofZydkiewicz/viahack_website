@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { Inter, Press_Start_2P } from "next/font/google"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
+import { edition2027 } from "@/lib/edition-2027"
 import "./globals.css"
 
 const inter = Inter({
@@ -18,9 +19,9 @@ export const metadata: Metadata = {
     icons: {
         icon: "/icon.png",
     },
-    title: { default: "VIA Hackathon | February 2027", template: "%s | VIAHACK" },
+    title: { default: `VIA Hackathon | ${edition2027.dates}`, template: "%s | VIAHACK" },
     description:
-        "Join VIA Hackathon in February 2027 at VIA University College in Horsens, Denmark. Explore past editions, meet the team, and get involved.",
+        `Join VIA Hackathon on ${edition2027.dates} at VIA University College in Horsens, Denmark. Explore past editions, meet the team, and get involved.`,
 }
 
 export const viewport: Viewport = {

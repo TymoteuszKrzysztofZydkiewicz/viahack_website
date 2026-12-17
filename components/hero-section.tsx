@@ -1,5 +1,5 @@
 import Image from "next/image"
-import { MapPin } from "lucide-react"
+import { MapPin, TriangleAlert } from "lucide-react"
 import { edition2027, kamstrupLogo } from "@/lib/edition-2027"
 import { PixelCloud, PixelStar } from "./pixel-decorations"
 import { PoweredBy } from "./powered-by"
@@ -21,7 +21,13 @@ export function HeroSection() {
         <Reveal className="relative z-10 text-center">
           <h1 id="hero-title" className="hero-title pixel-brand text-primary">VIAHACK 2027</h1>
           <div className="mt-5"><PoweredBy name="Kamstrup" logo={kamstrupLogo} originalColor /></div>
-          <p className="pixel-brand mt-7 text-lg text-foreground sm:text-2xl">{edition2027.dates}</p>
+          <p className="mt-7 inline-flex items-center gap-2 whitespace-nowrap sm:gap-4">
+            <span className="inline-flex items-center gap-1 rounded-sm bg-primary px-2 py-1.5 text-[10px] font-bold uppercase tracking-wide text-primary-foreground sm:gap-2 sm:px-3 sm:text-xs">
+              <TriangleAlert size={14} aria-hidden="true" />
+              Date change
+            </span>{" "}
+            <span className="pixel-brand text-[8px] min-[375px]:text-[11px] sm:text-lg">{edition2027.dates}</span>
+          </p>
           <p className="pixel-brand mt-5 flex items-center justify-center gap-2 text-sm text-muted-foreground"><MapPin size={15} className="text-secondary" aria-hidden="true" />Horsens, Denmark</p>
           <RegistrationLink className="mt-5" />
         </Reveal>

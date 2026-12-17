@@ -76,7 +76,16 @@ test("home keeps the requested copy, single collaboration CTA and minimal footer
   await page.goto("/")
   const hero = page.locator("#home")
   await expect(hero.getByRole("heading", { level: 1 })).toHaveText("VIAHACK 2027")
-  await expect(hero.getByText("6–7 February 2027", { exact: true })).toBeVisible()
+  const dateChange = hero.getByText("Date change", { exact: true })
+  const eventDate = hero.getByText("13–14 February 2027", { exact: true })
+  await expect(dateChange).toBeInViewport({ ratio: 1 })
+  await expect(eventDate).toBeInViewport({ ratio: 1 })
+  const noticeBox = await dateChange.boundingBox()
+  const dateBox = await eventDate.boundingBox()
+  if (!noticeBox || !dateBox) throw new Error("The date change notice is missing")
+  expect(dateBox.x).toBeGreaterThanOrEqual(noticeBox.x + noticeBox.width)
+  expect(dateBox.y + dateBox.height / 2).toBeCloseTo(noticeBox.y + noticeBox.height / 2, 0)
+  await expect(page).toHaveTitle("VIA Hackathon | 13–14 February 2027")
   await expect(hero).toContainText("Horsens, Denmark")
   await expect(hero.getByText("Powered by", { exact: true })).toBeVisible()
   const kamstrup = hero.getByRole("img", { name: "Kamstrup" })
@@ -98,8 +107,8 @@ test("home keeps the requested copy, single collaboration CTA and minimal footer
   const schedule = page.getByRole("region", { name: "Event schedule" })
   await expect(page.locator("#about + section")).toHaveAttribute("id", "schedule")
   for (const [date, events] of [
-    ["Saturday, 6 February", [/10:00–11:00\s*Opening ceremony/, /11:00–09:00\s*22 hours of coding\s*Ends on Sunday/, /16:00\s*Pizza time/]],
-    ["Sunday, 7 February", [/09:00–12:00\s*Judging/, /12:00–13:00\s*Closing ceremony and final results/]],
+    ["Saturday, 13 February", [/10:00–11:00\s*Opening ceremony/, /11:00–09:00\s*22 hours of coding\s*Ends on Sunday/, /16:00\s*Pizza time/]],
+    ["Sunday, 14 February", [/09:00–12:00\s*Judging/, /12:00–13:00\s*Closing ceremony and final results/]],
   ] as const) {
     const items = schedule.getByRole("heading", { name: date, exact: true }).locator("+ ul").getByRole("listitem")
     await expect(items).toHaveText([...events])
